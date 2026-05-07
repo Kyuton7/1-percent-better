@@ -52,7 +52,7 @@ export default function Wins() {
 
   return (
     <div style={{ maxWidth: '680px' }}>
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
           <h1 style={{ color: '#e5e5e5', fontSize: '22px', fontWeight: 700, letterSpacing: '-0.5px' }}>Daily Wins</h1>
           <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>Reflect on your day. Build momentum.</p>

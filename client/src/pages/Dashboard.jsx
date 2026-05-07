@@ -7,7 +7,7 @@ const BLUE = '#3B82F6'
 
 function ScoreCard({ label, value, accent }) {
   return (
-    <div style={{ background: '#141414', border: `1px solid ${accent}33`, borderRadius: '12px', padding: '20px', flex: 1 }}>
+    <div style={{ background: '#141414', border: `1px solid ${accent}33`, borderRadius: '12px', padding: '20px' }}>
       <div style={{ fontSize: '11px', color: accent, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>{label}</div>
       <div style={{ fontSize: '36px', fontWeight: 700, color: accent, letterSpacing: '-1px' }}>
         {value}<span style={{ fontSize: '18px' }}>%</span>
@@ -70,21 +70,21 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className="flex gap-4 mb-6" style={{ flexWrap: 'wrap' }}>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <ScoreCard label="Today" value={stats.dailyScore} accent={GOLD} />
         <ScoreCard label="This Week" value={stats.weeklyScore} accent="#e5e5e5" />
         <ScoreCard label="This Month" value={stats.monthlyScore} accent={BLUE} />
       </div>
 
-      <div className="flex gap-4 mb-6" style={{ flexWrap: 'wrap' }}>
-        <div style={{ background: '#141414', border: '1px solid #2a2a2a', borderRadius: '12px', padding: '20px', flex: 1, minWidth: '180px' }}>
+      <div className="grid grid-cols-2 gap-4 mb-6">
+        <div style={{ background: '#141414', border: '1px solid #2a2a2a', borderRadius: '12px', padding: '20px' }}>
           <div style={{ fontSize: '11px', color: '#555', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>Streak</div>
           <div style={{ fontSize: '36px', fontWeight: 700, color: '#e5e5e5', letterSpacing: '-1px' }}>
             {stats.streak}<span style={{ fontSize: '14px', color: '#555', marginLeft: '6px' }}>days</span>
           </div>
           <div style={{ fontSize: '12px', color: '#444', marginTop: '4px' }}>consecutive active days</div>
         </div>
-        <div style={{ background: '#141414', border: `1px solid ${GOLD}33`, borderRadius: '12px', padding: '20px', flex: 1, minWidth: '180px' }}>
+        <div style={{ background: '#141414', border: `1px solid ${GOLD}33`, borderRadius: '12px', padding: '20px' }}>
           <div style={{ fontSize: '11px', color: GOLD, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '8px' }}>% Better Score</div>
           <div style={{ fontSize: '36px', fontWeight: 700, color: GOLD, letterSpacing: '-1px' }}>
             {stats.monthlyScore}<span style={{ fontSize: '18px' }}>%</span>
@@ -114,7 +114,7 @@ export default function Dashboard() {
 
       <div style={{ background: '#141414', border: '1px solid #222', borderRadius: '12px', padding: '24px' }}>
         <h3 style={{ color: '#888', fontSize: '13px', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '20px' }}>Habit Goals</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '12px' }}>
           {[
             { name: 'Wake Up Early', weekTarget: 7, monthTarget: 30, category: 'non-negotiable' },
             { name: 'Morning Walk', weekTarget: 6, monthTarget: 26, category: 'non-negotiable' },

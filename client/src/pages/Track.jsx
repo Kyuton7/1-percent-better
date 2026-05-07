@@ -140,7 +140,7 @@ export default function Track() {
         </tr>
         {habits.map(habit => (
           <tr key={habit.id}>
-            <td style={{ padding: '3px 12px', fontSize: '13px', color: '#aaa', whiteSpace: 'nowrap' }}>{habit.name}</td>
+            <td style={{ padding: '3px 12px', fontSize: '12px', color: '#aaa', whiteSpace: 'nowrap', maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis' }}>{habit.name}</td>
             {weekDates.map(date => renderCell(habit, date))}
           </tr>
         ))}
@@ -150,7 +150,7 @@ export default function Track() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-start justify-between gap-2 mb-6">
         <div>
           <h1 style={{ color: '#e5e5e5', fontSize: '22px', fontWeight: 700, letterSpacing: '-0.5px' }}>Weekly Tracker</h1>
           <p style={{ color: '#555', fontSize: '13px', marginTop: '2px' }}>{formatWeekLabel()}</p>
@@ -168,12 +168,12 @@ export default function Track() {
         <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '0' }}>
           <thead>
             <tr>
-              <th style={{ textAlign: 'left', padding: '8px 12px', color: '#555', fontSize: '12px', fontWeight: 500, width: '200px', minWidth: '160px' }}>Habit</th>
+              <th style={{ textAlign: 'left', padding: '8px 12px', color: '#555', fontSize: '12px', fontWeight: 500, width: '150px', minWidth: '120px' }}>Habit</th>
               {weekDates.map((date, i) => {
                 const pct = dayCompletion(date)
                 const isToday = date === today
                 return (
-                  <th key={date} style={{ padding: '8px 4px', textAlign: 'center', minWidth: '80px' }}>
+                  <th key={date} style={{ padding: '8px 4px', textAlign: 'center', minWidth: '58px' }}>
                     <div style={{ color: isToday ? '#e5e5e5' : '#555', fontSize: '12px', fontWeight: isToday ? 700 : 500 }}>{DAYS[i]}</div>
                     <div style={{ fontSize: '11px', color: pct === 100 ? GOLD : pct > 0 ? BLUE : '#333', marginTop: '2px' }}>{pct}%</div>
                     {isToday && <div style={{ width: '4px', height: '4px', background: GOLD, borderRadius: '50%', margin: '3px auto 0' }} />}

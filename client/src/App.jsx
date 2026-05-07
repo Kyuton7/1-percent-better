@@ -10,7 +10,7 @@ export default function App() {
     <BrowserRouter>
       <div style={{ minHeight: '100vh', background: '#0f0f0f' }}>
         <Nav />
-        <main className="max-w-6xl mx-auto px-6 py-8">
+        <main className="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-8 pb-24 sm:pb-8">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/track" element={<Track />} />
